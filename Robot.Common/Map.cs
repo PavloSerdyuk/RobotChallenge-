@@ -61,15 +61,32 @@ namespace Robot.Common
         }
 
         /// <summary>
-        /// Return all station in the square  
+        /// Return all station in the square, considering cyclic map
         /// </summary>
-        /// <param name="pozition">square center</param>
-        /// <param name="distance"> Max distance from center</param>
+        /// <param name="pozition">Square center</param>
+        /// <param name="distance">Max distance from center</param>
         /// <returns></returns>
         public List<EnergyStation> GetNearbyResources(Position pozition, int distance)
         {
-            return Stations.Where(station => (Math.Abs(station.Position.X - pozition.X) <= distance)
-                && (Math.Abs(station.Position.Y - pozition.Y) <= distance)).ToList();
+            return Stations.Where(station =>
+            {
+                int dx = Math.Min(
+                    Math.Abs(station.Position.X - pozition.X),
+                    Math.Min(
+                        Math.Abs(station.Position.X - pozition.X + MaxPozition.X),
+                        Math.Abs(station.Position.X - pozition.X - MaxPozition.X)
+                    )
+                );
+
+                int dy = Math.Min(
+                    Math.Abs(station.Position.Y - pozition.Y),
+                    Math.Min(
+                        Math.Abs(station.Position.Y - pozition.Y + MaxPozition.Y),
+                        Math.Abs(station.Position.Y - pozition.Y - MaxPozition.Y)
+                    )
+                );
+                return dx <= distance && dy <= distance;
+            }).ToList();
         }
 
         private List<EnergyStation> CopyResources()
