@@ -46,6 +46,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MoveCommandTest.cs" />
+    <Compile Include="NearbyResourcesTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UnitTestCommon.cs" />
   </ItemGroup>
